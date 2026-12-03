@@ -175,10 +175,11 @@
             v-model:value="inputMessage"
             :rows="3"
             placeholder="输入 @ 选择成员，Enter 发送，Shift+Enter 换行"
-            :disabled="loading"
             class="chat-input"
             @input="detectMention"
             @click="detectMention"
+            @compositionstart="onCompositionStart"
+            @compositionend="onCompositionEnd"
             @keydown="onTextareaKeydown"
           />
           <div class="input-actions">
@@ -239,6 +240,8 @@ const mentionPopupOpen = ref(false)
 const mentionQuery = ref('')
 const mentionAtStart = ref(0)
 const mentionActiveIndex = ref(0)
+// 中文输入法组合期间（拼音候选未上屏）不能把 Enter 当成发送。
+const composing = ref(false)
 
 // Browser-side speech synthesis (zero backend / zero API cost).
 const speakingId = ref<number | string | null>(null)
@@ -332,6 +335,13 @@ const closeMention = () => {
 
 // Detect an unfinished "@" token right before the caret and open the picker.
 const detectMention = () => {
+  // 手动删掉 @姓名 文本后，同步清掉已选成员，避免"看着没 @ 却发给了谁"。
+  if (selectedMentions.value.length) {
+    const text = inputMessage.value
+    const kept = selectedMentions.value.filter((m) => text.includes(`@${m.name}`))
+    if (kept.length !== selectedMentions.value.length) selectedMentions.value = kept
+  }
+
   const el = inputRef.value
   if (!el) {
     closeMention()
@@ -341,6 +351,11 @@ const detectMention = () => {
   const slice = inputMessage.value.slice(0, caret)
   const atIdx = slice.lastIndexOf('@')
   if (atIdx === -1) {
+    closeMention()
+    return
+  }
+  // @ 必须位于句首或空白之后，避免邮箱、链接等文本误触发成员选择。
+  if (atIdx > 0 && !/[\s\u3000]/.test(slice[atIdx - 1])) {
     closeMention()
     return
   }
@@ -397,23 +412,55 @@ const openMentionFromToolbar = () => {
 }
 
 const onTextareaKeydown = (e: KeyboardEvent) => {
-  if (!mentionPopupOpen.value) {
-    handleSend(e)
+  // 输入法组词中（Enter 用于上屏候选词），一律交给输入法处理。
+  if (e.isComposing || composing.value || e.keyCode === 229) return
+
+  if (mentionPopupOpen.value) {
+    const list = filteredMentions.value
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      mentionActiveIndex.value = Math.min(mentionActiveIndex.value + 1, Math.max(list.length - 1, 0))
+      return
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      mentionActiveIndex.value = Math.max(mentionActiveIndex.value - 1, 0)
+      return
+    }
+    if (e.key === 'Escape') {
+      closeMention()
+      return
+    }
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      if (list.length) {
+        pickMention(list[mentionActiveIndex.value])
+      } else {
+        // 没有匹配成员时不再卡住，收起弹层并按普通消息发送。
+        closeMention()
+        void handleSend()
+      }
+      return
+    }
+    // 其余按键正常输入，用于继续过滤成员。
     return
   }
-  const list = filteredMentions.value
-  if (e.key === 'ArrowDown') {
-    e.preventDefault()
-    mentionActiveIndex.value = Math.min(mentionActiveIndex.value + 1, list.length - 1)
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault()
-    mentionActiveIndex.value = Math.max(mentionActiveIndex.value - 1, 0)
-  } else if (e.key === 'Escape') {
-    closeMention()
-  } else if (e.key === 'Enter' && list.length) {
-    e.preventDefault()
-    pickMention(list[mentionActiveIndex.value])
-  }
+
+  // 只有 Enter 才是发送；其他按键不能被 preventDefault，否则输入框无法打字。
+  if (e.key !== 'Enter') return
+  if (e.shiftKey) return
+  e.preventDefault()
+  void handleSend()
+}
+
+const onCompositionStart = () => {
+  composing.value = true
+}
+
+const onCompositionEnd = () => {
+  composing.value = false
+  // 上屏完成后再检测一次，保证 @ 提及能正常触发。
+  nextTick(detectMention)
 }
 
 const formatMessage = (content: string) => (content ? marked.parse(content) : '')
@@ -522,9 +569,7 @@ const removeAttachment = (index: number) => pendingAttachments.value.splice(inde
 
 const goBack = () => router.push('/teams')
 
-const handleSend = async (e?: KeyboardEvent) => {
-  if (e && e.shiftKey) return
-  e?.preventDefault()
+const handleSend = async () => {
   if (!canSend.value) return
 
   const content = inputMessage.value.trim()
@@ -723,7 +768,7 @@ const handleStreamEvent = async (parsed: any) => {
 
 <style scoped>
 .team-chat-page {
-  height: 100vh;
+  height: calc(100vh - 28px);
   background: transparent;
 }
 
