@@ -319,7 +319,7 @@ const handleStop = async () => {
 .forum-detail-container {
   display: flex;
   flex-direction: column;
-  height: 100vh; /* Occupy full viewport height */
+  height: calc(100vh - 28px); /* Occupy full viewport height */
   background: #fff;
   overflow: hidden;
 }

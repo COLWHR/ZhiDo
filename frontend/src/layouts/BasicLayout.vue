@@ -528,7 +528,8 @@ watch(() => authStore.token, (token) => {
 
 .layout-content {
   margin: 0;
-  padding: 0;
+  /* 底部留出备案号栏的高度，避免遮挡页面内容 */
+  padding: 0 0 28px;
   min-height: 100vh;
   overflow-y: auto;
   position: relative;
@@ -538,6 +539,6 @@ watch(() => authStore.token, (token) => {
 .content-wrapper {
   padding: 0;
   background: transparent;
-  min-height: 100vh;
+  min-height: calc(100vh - 28px);
 }
 </style>

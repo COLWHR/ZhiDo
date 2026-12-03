@@ -2,6 +2,7 @@
   <a-config-provider :locale="zhCN" :theme="themeConfig">
     <div class="app-container">
       <router-view />
+      <SiteFilingFooter />
     </div>
   </a-config-provider>
 </template>
@@ -11,6 +12,7 @@ import { theme } from 'ant-design-vue'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import { useConfigStore } from '@/stores/config'
 import { computed } from 'vue'
+import SiteFilingFooter from '@/components/layout/SiteFilingFooter.vue'
 
 const configStore = useConfigStore()
 

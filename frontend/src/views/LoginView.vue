@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="auth-wrapper">
     <div class="bg-decoration">
       <div class="blob blob-1"></div>
@@ -128,7 +128,7 @@ const onFinish = async (values: any) => {
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 28px);
   position: relative;
   overflow: hidden;
   padding: 24px;

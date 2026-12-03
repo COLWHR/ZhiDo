@@ -383,7 +383,7 @@ onMounted(() => {
 
 <style scoped>
 .skill-repository-view {
-  height: 100vh;
+  height: calc(100vh - 28px);
   box-sizing: border-box;
   overflow: hidden;
   padding: 24px 28px 32px;

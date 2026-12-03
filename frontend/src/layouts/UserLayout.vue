@@ -12,9 +12,6 @@
           <a href="#">隐私</a>
           <a href="#">条款</a>
         </div>
-        <div class="copyright">
-          Copyright &copy; 2026 Trae AI
-        </div>
       </div>
     </div>
   </div>
@@ -24,6 +21,9 @@
 .user-layout-container {
   width: 100%;
   min-height: 100vh;
+  /* 给底部备案号栏留出空间 */
+  padding-bottom: 28px;
+  box-sizing: border-box;
   background: #f2f7f3;
   position: relative;
   display: flex;

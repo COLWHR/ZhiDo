@@ -573,7 +573,7 @@ onMounted(() => {
 <style scoped>
 .time-gate-page {
   position: relative;
-  height: 100vh;
+  height: calc(100vh - 28px);
   background: transparent;
   overflow: hidden;
 }
