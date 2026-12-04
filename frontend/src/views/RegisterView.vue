@@ -12,7 +12,7 @@
           <img src="@/assets/logo.svg" alt="智渡" class="logo-icon" />
         </div>
         <h1 class="brand-title">智渡</h1>
-        <p class="brand-slogan">多智能体圆桌会议，让思维碰撞出火花</p>
+        <p class="brand-slogan">多智能体协作，让思维碰撞出火花</p>
       </div>
       
       <a-card :bordered="false" class="auth-card glass-card">

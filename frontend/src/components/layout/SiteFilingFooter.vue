@@ -1,7 +1,5 @@
 <template>
   <footer class="site-filing-footer">
-    <span class="filing-copy">&copy; 2026 智渡・多智能体圆桌论坛</span>
-    <span class="filing-divider">|</span>
     <a
       class="filing-link"
       href="https://beian.miit.gov.cn/"
@@ -30,19 +28,6 @@
   border-top: 1px solid rgba(148, 163, 184, 0.18);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-}
-
-.filing-copy {
-  font-size: 12px;
-  line-height: 28px;
-  color: #64748b;
-  letter-spacing: 0.2px;
-}
-
-.filing-divider {
-  margin: 0 8px;
-  font-size: 12px;
-  color: #cbd5e1;
 }
 
 .filing-link {
