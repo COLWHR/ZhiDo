@@ -5,9 +5,43 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MADF - Multi-Agent Discussion Framework</title>
+    <style>
+      /* 备案号栏直接写在入口 HTML 中，保证页面源文件即可见、无需等待脚本渲染 */
+      .icp-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.9);
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+        font-size: 12px;
+        line-height: 28px;
+        color: #475569;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .icp-footer a {
+        color: #475569;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+      }
+
+      .icp-footer a:hover {
+        color: #3bb36b;
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>
+    <footer class="icp-footer">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2025070117号-1</a>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

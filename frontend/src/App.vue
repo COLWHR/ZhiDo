@@ -2,7 +2,7 @@
   <a-config-provider :locale="zhCN" :theme="themeConfig">
     <div class="app-container">
       <router-view />
-      <SiteFilingFooter />
+      <!-- 备案号栏由 index.html 静态输出，避免 SPA 渲染延迟导致审核抓不到 -->
     </div>
   </a-config-provider>
 </template>
@@ -12,7 +12,6 @@ import { theme } from 'ant-design-vue'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import { useConfigStore } from '@/stores/config'
 import { computed } from 'vue'
-import SiteFilingFooter from '@/components/layout/SiteFilingFooter.vue'
 
 const configStore = useConfigStore()
 
